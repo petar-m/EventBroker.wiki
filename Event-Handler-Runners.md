@@ -22,3 +22,11 @@ In the given example the runner will check every 100 milliseconds how many event
 Parameters configuration can cover different scenarios e.g. low waitingHandlersCountTreshold and high cyclesBeforeReleasingThread will result in quick creation of threads and keeping them longer.  
 
 * `UnrestrictedThreadPoolRunner` - executes every event handler on a ThreadPool thread. May cause a thread starvation on high load scenarios.
+
+* `RestrictedThreadPoolRunner` - executes every event handler on a ThreadPool thread, restricting the number of event handlers running concurrently.  
+```csharp
+// will have maximum 5 handlers running concurrently
+var runner = new RestrictedThreadPoolRunner(5);
+```
+
+* `CallerThreadBlockingRunner` - executes event handlers on the thread of the publisher, blocking it until all handlers finish execution.
