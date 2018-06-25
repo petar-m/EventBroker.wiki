@@ -3,7 +3,7 @@ When event is published `EventBroker` will resolve all available event handlers,
 
 ### Filtering
 
-First the `IEventHandler.ShouldHandle(TEvent @event);` or the corresponding delegate passed in `EventBroker.Subscribe` method.  
+First the `IEventHandler.ShouldHandle(TEvent @event);` or the corresponding delegate passed in `EventBroker.Subscribe` method is called.  
 If the result is `false` then `IEventHandler.Handle(TEvent @event);` or the corresponding delegate will not be executed.  
 If filter is not provided the handler will be executed.
 
